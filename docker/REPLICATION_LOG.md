@@ -4,23 +4,23 @@ year: 2020
 repo: ahandsomeperson__LiPMatch
 url: https://github.com/ahandsomeperson/LiPMatch
 commit: 0b4dd0b
-paper: LiPMatch: LiDAR Point Cloud Plane Based Loop-Closure
+paper: "LiPMatch: LiDAR Point Cloud Plane Based Loop-Closure"
 languages: C++
 ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.bash, docker/fetch_kitti_seq.py, docker/patch_rangenet_trt7.py, docker/convexplane/convexplane.{h,cc}
 base_image: nvcr.io/nvidia/tensorrt:20.11-py3 (Ubuntu 18.04, CUDA 11.1, TensorRT 7.2.1) + ROS Melodic
-gpu_required: yes
+gpu_required: "yes"
 data: downloaded KITTI odometry seq 07 velodyne (1101 scans, 2.1 GB, range requests from the official zip) + RangeNet++ darknet53 model (200 MB, in image)
 demo: KITTI 07 played headless through kittiHelper -> A-LOAM scanRegistration/odometry -> laserMapping with RangeNet++ (TensorRT, GPU) -> LiPMatch plane-graph loop closure + pose-graph optimisation
 run_command: docker build -t osrr/ahandsomeperson__lipmatch:demo . && python3 docker/fetch_kitti_seq.py 07 /data/kitti && docker run --rm --gpus all --name osrr_lipmatch -e ROS_MASTER_URI=http://localhost:11390 -e ENGINE_CACHE=/cache -v /data/kitti/dataset:/kitti:ro -v $PWD/engine:/cache -v $PWD/out:/home/jjwen/result osrr/ahandsomeperson__lipmatch:demo
 result: success
-result_detail: KITTI 07: 1101/1101 scans, 26 LiPMatch keyframes, 1 loop accepted (kf 25 -> kf 0, 7 matched planes/poles/vehicles, ICP score 0.248 < 0.31), pose graph optimised (Ceres converged), poses_ori/opm.txt written; RESULT: PASS
+result_detail: "KITTI 07: 1101/1101 scans, 26 LiPMatch keyframes, 1 loop accepted (kf 25 -> kf 0, 7 matched planes/poles/vehicles, ICP score 0.248 < 0.31), pose graph optimised (Ceres converged), poses_ori/opm.txt written; RESULT: PASS"
 fixes: rangenet_lib ported from TensorRT 5 to 7 (no onnxparser_runtime/IPluginFactory, explicit-batch network, enqueueV2); CUDA 11.1 base for RTX 3090 (sm_86); reconstructed missing modified 3DTK ConvexPlane (PCL ctor + rPlanes()) as libshape.a at the hard-coded /home/jjwen path; recreated hard-coded /home/jjwen data/model/result paths; ROS Melodic apt key via signed-by; set +u around ROS setup.bash
 image_size: 9.4 GB
 build_minutes: 19
 work_minutes: 85
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
