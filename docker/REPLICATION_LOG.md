@@ -98,7 +98,8 @@ The last keyframe (25, near scan ~1046) was matched to keyframe 0 (start of the 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2020/repos/ahandsomeperson__LiPMatch
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ahandsomeperson__LiPMatch.git
+cd ahandsomeperson__LiPMatch
 docker build --progress=plain -t osrr/ahandsomeperson__lipmatch:demo .
 pip install remotezip && python3 docker/fetch_kitti_seq.py 07 /data/kitti      # 2.1 GB
 docker run --rm --gpus all --name osrr_lipmatch -e ROS_MASTER_URI=http://localhost:11390 \
