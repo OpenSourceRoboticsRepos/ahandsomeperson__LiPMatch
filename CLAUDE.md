@@ -58,3 +58,10 @@ docker run --rm --gpus all --name osrr_lipmatch -e ROS_MASTER_URI=http://localho
   -v /data/kitti/dataset:/kitti:ro -v /tmp/lipmatch_out:/home/jjwen/result osrr/ahandsomeperson__lipmatch:demo
 ```
 Env knobs: `SEQ`, `PUBLISH_DELAY` (default 3 -> 3.3 Hz), `MAX_FRAMES`, `ENGINE_CACHE`, `DRAIN_SECONDS`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ahandsomeperson__lipmatch:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ahandsomeperson__lipmatch:demo osrr/ahandsomeperson__lipmatch:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
